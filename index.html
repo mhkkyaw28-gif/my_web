@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFF8F1">
+<title>A Little Wish for You · 2027</title>
+<link rel="icon" href="data:,">
+<style>
+/* ========== 1. Base ========== */
+:root{
+  --cream:#FFF8F1; --pink:#F6DCE2; --rose:#D99BAA; --blush:#EBC0C9;
+  --white:#FFFCF8; --brown:#806B70; --deep:#6B555B; --gold:#E6C58B;
+  --serif:"Cormorant Garamond","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --shadow:0 18px 45px rgba(128,107,112,.14);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{
+  font-family:var(--sans);color:var(--brown);line-height:1.7;overflow-x:hidden;
+  background:linear-gradient(180deg,#FFF8F1 0%,#FBE9EC 28%,#FFF8F1 52%,#F8E3E8 78%,#FFF8F1 100%);
+}
+h1,h2,h3{font-family:var(--serif);color:var(--deep);font-weight:500;line-height:1.2}
+h2{font-size:clamp(1.9rem,6vw,2.8rem);text-align:center}
+section{position:relative;z-index:1;padding:80px 20px;max-width:1040px;margin:0 auto;text-align:center}
+[hidden]{display:none !important}
+button{font:inherit;color:inherit;cursor:pointer}
+button:disabled{cursor:not-allowed}
+button:focus-visible{outline:2px solid var(--deep);outline-offset:4px}
+.pill{
+  border:1px solid var(--blush);background:linear-gradient(135deg,#FFFCF8,#F6DCE2);
+  border-radius:999px;padding:12px 28px;box-shadow:var(--shadow);
+  transition:transform .3s,box-shadow .3s,opacity .3s;
+}
+.pill:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 22px 40px rgba(217,155,170,.35)}
+.pill:disabled{opacity:.55}
+
+/* ========== 2. Tulips ========== */
+.tulip{display:block;overflow:visible;transform-origin:50% 100%;animation:sway 6s ease-in-out infinite alternate}
+.tulip .side{transform-origin:50px 96px;transition:transform 1.8s cubic-bezier(.3,.7,.3,1)}
+.tulip .left{transform:rotate(-4deg)} .tulip .right{transform:rotate(4deg)}
+.tulip .side path{transform-origin:50px 96px;animation:breathe 5s ease-in-out infinite alternate}
+.tulip .head{transform-origin:50px 96px;transition:transform 1.6s cubic-bezier(.3,.7,.3,1)}
+.bud .tulip .head{transform:scale(.35)}
+.bud .tulip .left{transform:rotate(17deg)}
+.bud .tulip .right{transform:rotate(-17deg)}
+@keyframes sway{from{transform:rotate(-2.6deg)}to{transform:rotate(2.6deg)}}
+@keyframes breathe{from{transform:scaleX(.97)}to{transform:scaleX(1.04)}}
+
+/* Floating petals */
+#petals{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.petal{
+  position:absolute;top:-6vh;width:14px;height:18px;opacity:.65;
+  border-radius:80% 10% 70% 40%/70% 20% 80% 40%;animation:fall linear infinite;
+}
+@keyframes fall{
+  0%{transform:translate3d(0,0,0) rotate(0)}
+  50%{transform:translate3d(40px,55vh,0) rotate(180deg)}
+  100%{transform:translate3d(-20px,112vh,0) rotate(360deg)}
+}
+
+/* ========== 3. Hero ========== */
+.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:110px}
+.label{letter-spacing:.34em;font-size:.72rem;padding:7px 18px;border:1px solid var(--blush);border-radius:999px;background:rgba(255,252,248,.7)}
+h1{font-size:clamp(3rem,13vw,6.2rem);margin:18px 0 8px}
+.subtitle{font-family:var(--serif);font-size:clamp(1.1rem,3.6vw,1.35rem)}
+.subtitle span{display:block}
+.countdown{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:100%;max-width:500px;margin:32px auto 0}
+.unit{
+  background:rgba(255,252,248,.65);border:1px solid rgba(235,192,201,.8);border-radius:22px;
+  padding:14px 4px;box-shadow:var(--shadow);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+}
+.unit b{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(1.8rem,8vw,2.8rem);color:var(--deep);font-variant-numeric:tabular-nums;line-height:1.1}
+.unit small{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase}
+.hny{margin-top:32px;font-size:clamp(1.6rem,6.5vw,3rem);letter-spacing:.06em;animation:rise 1.2s both}
+.hero-tulips{position:absolute;bottom:0;display:flex;align-items:flex-end;width:clamp(70px,17vw,190px);pointer-events:none}
+.hero-tulips.l{left:0} .hero-tulips.r{right:0}
+.hero-tulips .tulip{width:55%;margin-right:-10%;flex:none}
+.hero-tulips .tulip:nth-child(2){width:42%;animation-delay:-3s}
+.scroll{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);text-decoration:none;color:var(--brown);font-size:.68rem;letter-spacing:.24em;text-transform:uppercase}
+.scroll i{display:block;width:12px;height:12px;margin:6px auto 0;border-right:1.5px solid;border-bottom:1.5px solid;transform:rotate(45deg);animation:nudge 1.8s ease-in-out infinite}
+@keyframes nudge{50%{translate:0 7px}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* ========== 4. Gift ========== */
+.status{font-family:var(--serif);font-size:1.25rem;margin:10px auto 0;max-width:420px}
+.stage{position:relative;width:min(320px,100%);height:380px;margin:10px auto}
+.side-tulip{position:absolute;bottom:20px;width:62px}
+.side-tulip.l{left:-6px} .side-tulip.r{right:-6px;animation-delay:-2.5s}
+.gift{
+  position:absolute;left:50%;bottom:30px;width:200px;height:200px;margin-left:-100px;
+  background:none;border:0;animation:float 4.5s ease-in-out infinite;
+}
+.gift:disabled{filter:saturate(.7)}
+@keyframes float{50%{transform:translateY(-10px)}}
+.shadow{position:absolute;left:50%;bottom:12px;width:190px;height:22px;margin-left:-95px;border-radius:50%;background:radial-gradient(rgba(128,107,112,.3),transparent 70%)}
+.box{position:absolute;left:12px;bottom:0;width:176px;height:130px;z-index:3;border-radius:8px 8px 18px 18px;background:linear-gradient(100deg,#F9E3E8 0%,#EBC0C9 62%,#D99BAA 100%);box-shadow:inset 0 14px 18px rgba(128,107,112,.14),var(--shadow)}
+.lid{position:absolute;left:2px;bottom:122px;width:196px;height:42px;z-index:4;border-radius:12px;background:linear-gradient(100deg,#FCEAEE,#EBC0C9 65%,#D99BAA);box-shadow:0 7px 12px rgba(128,107,112,.18);transition:transform 1.2s cubic-bezier(.3,1.3,.4,1)}
+.box:after,.lid:after{content:"";position:absolute;top:0;bottom:0;left:50%;width:28px;margin-left:-14px;background:linear-gradient(90deg,#F6E9DC,#FFFCF8,#F6E9DC)}
+.bow{position:absolute;left:50%;bottom:36px;width:110px;margin-left:-55px}
+.lock{position:absolute;z-index:5;left:50%;top:46%;width:52px;height:52px;margin-left:-26px;padding:11px;border-radius:50%;background:rgba(255,252,248,.92);box-shadow:var(--shadow)}
+.glow{position:absolute;left:50%;top:80px;width:320px;height:260px;margin-left:-160px;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(255,214,150,.75),rgba(246,190,204,.45) 55%,transparent);opacity:0;transition:opacity 1.2s}
+.ready .glow{opacity:.55;animation:pulse 2.6s ease-in-out infinite}
+.ready .gift{filter:drop-shadow(0 0 16px rgba(230,197,139,.8))}
+.opened .glow{opacity:1;animation:none}
+.opened .gift{animation:none;cursor:default;filter:none}
+.opened .lid{transform:translate(-58px,-118px) rotate(-24deg)}
+@keyframes pulse{50%{opacity:1}}
+.spark{position:absolute;width:6px;height:6px;border-radius:50%;background:#F4D9A6;box-shadow:0 0 10px 3px rgba(244,217,166,.8);animation:twinkle 3s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.1;transform:scale(.6)}50%{opacity:1;transform:scale(1.2) translateY(-8px)}}
+.bouquet{position:absolute;left:50%;bottom:110px;width:200px;height:210px;margin-left:-100px;z-index:2;opacity:0;transform:translateY(90px) scale(.6);transform-origin:50% 100%;transition:opacity 1s .35s,transform 1.8s .35s cubic-bezier(.3,1.1,.4,1);pointer-events:none}
+.opened .bouquet{opacity:1;transform:none}
+.bouquet>span{position:absolute;bottom:0;left:56px;width:88px;transform-origin:50% 100%}
+.burst{position:absolute;left:50%;top:210px;z-index:6;width:13px;height:17px;border-radius:80% 10% 70% 40%/70% 20% 80% 40%;pointer-events:none;animation:burst 2.4s ease-out forwards}
+@keyframes burst{
+  0%{opacity:0;transform:translate(0,0) scale(.4)}
+  15%{opacity:1}
+  100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1)}
+}
+
+/* ========== 5. Letter ========== */
+.letter{
+  position:relative;max-width:600px;margin:30px auto 24px;padding:84px clamp(22px,7vw,56px) 72px;text-align:left;
+  background-color:#FFFAF2;
+  background-image:radial-gradient(rgba(128,107,112,.07) 1px,transparent 1px),radial-gradient(rgba(217,155,170,.07) 1px,transparent 1px);
+  background-size:7px 7px,11px 11px;
+  border:1px solid var(--blush);border-radius:20px;box-shadow:var(--shadow);
+  font-family:var(--serif);font-size:clamp(1.1rem,4vw,1.28rem);color:var(--deep);
+}
+.letter:before{content:"";position:absolute;inset:10px;border:1px solid var(--pink);border-radius:13px;pointer-events:none}
+.letter p{position:relative;margin-bottom:1em;opacity:0}
+.letter p:last-of-type{margin:0;text-align:right;font-style:italic}
+.letter.play{animation:unfold 1s both}
+.letter.play p{animation:rise 1s both;animation-delay:var(--d)}
+@keyframes unfold{from{opacity:0;transform:perspective(900px) rotateX(-35deg) scaleY(.6)}to{opacity:1;transform:none}}
+.corner{position:absolute;width:30px}
+.corner .tulip{animation-duration:8s}
+.c1{top:14px;left:16px;rotate:-20deg}.c2{top:14px;right:16px;rotate:20deg}
+.c3{bottom:12px;left:16px;rotate:-12deg}.c4{bottom:12px;left:48px;rotate:12deg;width:22px}
+
+/* ========== 6. Garden ========== */
+.lead{max-width:460px;margin:8px auto 36px}
+.cards{display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
+.card{flex:1 1 160px;max-width:260px;padding:22px 16px 24px;background:rgba(255,252,248,.7);border:1px solid rgba(235,192,201,.8);border-radius:26px;box-shadow:var(--shadow);transition:opacity .9s,transform .9s}
+.card>span{display:block;width:74px;margin:0 auto 12px}
+.card h3{font-size:1.35rem;margin-bottom:4px}
+.card p{font-size:.88rem}
+.js .card.bud{opacity:0;transform:translateY(30px)}
+
+/* ========== 7. Final ========== */
+.final{max-width:none;padding:110px 20px 86px;overflow:hidden;background:linear-gradient(180deg,transparent,#F6DCE2 60%,#EBC0C9)}
+.final .words{position:relative;z-index:2;transition:opacity 1.6s,transform 1.6s}
+.js .final.bud .words{opacity:0;transform:translateY(24px)}
+.final h2{font-size:clamp(2rem,7.5vw,3.6rem);max-width:760px;margin:0 auto 18px}
+.final .words p{font-family:var(--serif);font-size:1.3rem}
+.light{position:absolute;width:180px;height:180px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,240,205,.95),transparent);animation:pulse2 6s ease-in-out infinite;opacity:.35}
+@keyframes pulse2{50%{opacity:.9;transform:scale(1.25)}}
+.field{display:flex;justify-content:center;align-items:flex-end;margin:40px auto 0;max-width:900px}
+.field>span{flex:1 1 0;min-width:0;max-width:100px;margin:0 -6px}
+footer{margin-top:24px;font-size:.75rem;letter-spacing:.14em}
+
+/* ========== 8. Overlays ========== */
+#veil{position:fixed;inset:0;z-index:8;pointer-events:none;background:linear-gradient(#4E3A52,#8A6072);opacity:0;transition:opacity 1.5s}
+#veil.on{opacity:.72}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:9;pointer-events:none}
+#toast{position:fixed;left:50%;top:38%;z-index:10;width:min(90%,460px);translate:-50% 0;text-align:center;pointer-events:none;font-family:var(--serif);color:#FFFCF8;text-shadow:0 2px 14px rgba(60,35,50,.7);opacity:0;transition:opacity 1s}
+#toast strong{display:block;font-size:clamp(1.9rem,8vw,3rem);font-weight:500}
+#toast.on{opacity:1}
+#music{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:11;width:52px;height:52px;border-radius:50%;padding:0;font-size:1.3rem}
+.asleep *,.asleep *:before,.asleep *:after{animation-play-state:paused !important}
+noscript{display:block;text-align:center;padding:16px}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .tulip,.tulip .side path,.petal,.gift,.spark,.light,.scroll i{animation:none !important}
+  .petal{display:none}
+}
+@media (max-width:360px){.countdown{gap:6px}.unit small{letter-spacing:.02em;font-size:.58rem}.subtitle{font-size:1rem}}
+</style>
+</head>
+<body>
+<noscript>Please turn on JavaScript to see your New Year surprise.</noscript>
+
+<!-- Shared tulip colours -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="g-pink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7C5D2"/><stop offset="1" stop-color="#DB8FA4"/></linearGradient>
+    <linearGradient id="g-blush" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F9DDE3"/><stop offset="1" stop-color="#E3A9B7"/></linearGradient>
+    <linearGradient id="g-cream" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6DF"/><stop offset="1" stop-color="#EFCF9F"/></linearGradient>
+    <linearGradient id="g-white" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EFD9DA"/></linearGradient>
+  </defs>
+</svg>
+
+<div id="petals" aria-hidden="true"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="label">A LITTLE WISH FOR YOU</div>
+  <h1>Hello, 2027!</h1>
+  <p class="subtitle"><span>A brand-new year is waiting for you.</span><span>May it bring gentle days, beautiful moments,</span><span>and countless little reasons to smile.</span></p>
+  <div class="countdown" id="countdown" role="timer" aria-label="Countdown to New Year 2027, Myanmar Time">
+    <div class="unit"><b id="d">--</b><small>Days</small></div>
+    <div class="unit"><b id="h">--</b><small>Hours</small></div>
+    <div class="unit"><b id="m">--</b><small>Minutes</small></div>
+    <div class="unit"><b id="s">--</b><small>Seconds</small></div>
+  </div>
+  <h2 class="hny" id="hny" hidden>HAPPY NEW YEAR 2027!</h2>
+  <div class="hero-tulips l" data-tulips="pink,cream" aria-hidden="true"></div>
+  <div class="hero-tulips r" data-tulips="blush,white" aria-hidden="true"></div>
+  <a class="scroll" href="#gift-section">Scroll<i></i></a>
+</section>
+
+<!-- GIFT + LETTER -->
+<section id="gift-section">
+  <h2>Your Little Surprise</h2>
+  <p class="status" id="status" aria-live="polite">Your little surprise is waiting for the New Year...</p>
+  <div class="stage" id="stage">
+    <div class="glow"></div>
+    <span class="side-tulip l" data-tulips="blush" aria-hidden="true"></span>
+    <span class="side-tulip r" data-tulips="cream" aria-hidden="true"></span>
+    <div class="shadow"></div>
+    <div class="bouquet bud" id="bouquet" aria-hidden="true">
+      <span style="rotate:-34deg" data-tulips="cream"></span>
+      <span style="rotate:34deg" data-tulips="white"></span>
+      <span style="rotate:-17deg" data-tulips="blush"></span>
+      <span style="rotate:17deg" data-tulips="pink"></span>
+      <span data-tulips="pink"></span>
+    </div>
+    <button class="gift" id="gift" type="button" aria-label="Gift box" disabled>
+      <span class="box"></span>
+      <span class="lid">
+        <svg class="bow" viewBox="0 0 110 50" aria-hidden="true">
+          <g fill="url(#g-white)" stroke="#E5CDBB" stroke-width="1.5">
+            <path d="M53 40C30 46 4 36 8 18C14 0 42 16 55 38Z"/>
+            <path d="M57 40C80 46 106 36 102 18C96 0 68 16 55 38Z"/>
+            <ellipse cx="55" cy="39" rx="10" ry="8"/>
+          </g>
+        </svg>
+      </span>
+      <svg class="lock" id="lock" viewBox="0 0 24 24" fill="none" stroke="#806B70" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14.5v2"/>
+      </svg>
+    </button>
+    <i class="spark" style="left:40px;top:150px"></i>
+    <i class="spark" style="right:44px;top:120px;animation-delay:-1s"></i>
+    <i class="spark" style="right:60px;bottom:70px;animation-delay:-2s"></i>
+  </div>
+  <button class="pill" id="openBtn" type="button" disabled>Open Your Gift</button>
+
+  <div id="letterWrap" hidden>
+    <article class="letter" id="letter" aria-label="Your New Year wish letter">
+      <span class="corner c1" data-tulips="pink" aria-hidden="true"></span>
+      <span class="corner c2" data-tulips="blush" aria-hidden="true"></span>
+      <span class="corner c3" data-tulips="cream" aria-hidden="true"></span>
+      <span class="corner c4" data-tulips="pink" aria-hidden="true"></span>
+    </article>
+    <button class="pill" id="replay" type="button">Read My Wishes Again</button>
+  </div>
+</section>
+
+<!-- GARDEN -->
+<section>
+  <h2>A Little Garden of Wishes</h2>
+  <p class="lead">Five tulips, five small wishes to carry with you through the year.</p>
+  <div class="cards">
+    <div class="card bud"><span data-tulips="pink"></span><h3>🌷 Happiness</h3><p>Bright mornings, easy laughter, and joy in ordinary days.</p></div>
+    <div class="card bud"><span data-tulips="cream"></span><h3>🌷 Good Health</h3><p>Restful nights, steady energy, and a body that feels well.</p></div>
+    <div class="card bud"><span data-tulips="white"></span><h3>🌷 Peace</h3><p>A calm heart and quiet moments, even when life is busy.</p></div>
+    <div class="card bud"><span data-tulips="blush"></span><h3>🌷 Success</h3><p>Good results for your hard work and doors that open kindly.</p></div>
+    <div class="card bud"><span data-tulips="pink"></span><h3>🌷 Beautiful Memories</h3><p>Little moments you will be glad to remember for a long time.</p></div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="final bud" id="final">
+  <i class="light" style="left:4%;top:8%"></i>
+  <i class="light" style="right:6%;top:22%;animation-delay:-3s"></i>
+  <i class="light" style="left:40%;bottom:10%;animation-delay:-1.5s"></i>
+  <div class="words">
+    <h2>Stay happy, stay healthy and keep smiling!</h2>
+    <p>May 2027 be a beautiful chapter in your life. ♡</p>
+  </div>
+  <div class="field" data-tulips="cream,pink,white,blush,pink,cream,blush,white,pink" aria-hidden="true"></div>
+  <footer>Made with warm wishes · Happy New Year 2027</footer>
+</section>
+
+<div id="veil" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="toast" aria-live="polite"><strong>HAPPY NEW YEAR 2027!</strong>Your little surprise is finally ready!</div>
+<button class="pill" id="music" type="button" aria-label="Play music" aria-pressed="false">♪</button>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ========== Settings ========== */
+  // Midnight, 1 January 2027, Myanmar Time (UTC+06:30)
+  var TARGET = Date.parse("2027-01-01T00:00:00+06:30");
+  var STORE_KEY = "tulip-unlocked-" + TARGET;
+
+  var LETTER = [
+    "Dear Hnin,",
+    "Happy New Year 2027!",
+    "As this new year begins, I hope life brings you countless beautiful moments and gentle surprises.",
+    "May your days be filled with happiness, your heart with peace, and your path with wonderful opportunities.",
+    "I hope you achieve the things you've been working hard for, discover new reasons to smile, and create memories that make this year truly special.",
+    "Even on busy days, remember to take a little rest, stay warm, look after yourself, and never forget to enjoy the small beautiful things around you.",
+    "May your 2027 bloom as beautifully as a garden full of tulips.",
+    "With warm wishes, ♡"
+  ];
+
+  var $ = function (id) { return document.getElementById(id); };
+  var reduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  document.documentElement.classList.add("js");
+
+  /* ========== Tulip illustrations ========== */
+  function tulip(color) {
+    var fill = "url(#g-" + color + ")";
+    var line = ' stroke="#C9808F" stroke-opacity=".45" stroke-width="1"';
+    return '<svg class="tulip" viewBox="0 0 100 220" aria-hidden="true">' +
+      '<path d="M50 92Q46 150 50 220" fill="none" stroke="#8FAE8B" stroke-width="4.5" stroke-linecap="round"/>' +
+      '<path d="M49 214C16 196 8 160 14 122C34 142 50 172 49 214Z" fill="#A9C3A1"/>' +
+      '<path d="M51 218C82 204 92 176 89 146C68 160 52 186 51 218Z" fill="#96B392"/>' +
+      '<g class="head">' +
+        '<path d="M50 92C30 72 32 36 50 12C68 36 70 72 50 92Z" fill="' + fill + '"' + line + '/>' +
+        '<g class="side left"><path d="M50 97C20 96 10 66 21 26C40 34 56 58 50 97Z" fill="' + fill + '"' + line + '/></g>' +
+        '<g class="side right"><path d="M50 97C80 96 90 66 79 26C60 34 44 58 50 97Z" fill="' + fill + '"' + line + '/></g>' +
+        '<path d="M50 97C28 90 28 60 50 34C72 60 72 90 50 97Z" fill="' + fill + '"' + line + '/>' +
+      '</g></svg>';
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-tulips]"), function (el) {
+    var colors = el.getAttribute("data-tulips").split(",");
+    var isField = el.className === "field";
+    var html = colors.map(function (c, i) {
+      var svg = tulip(c).replace('class="tulip"', 'class="tulip" style="animation-delay:-' + (i * 1.3) + 's"');
+      // Uneven heights make the final garden look natural
+      return isField ? '<span style="padding-bottom:' + [0, 26, 8, 34, 14][i % 5] + 'px">' + svg + "</span>" : svg;
+    }).join("");
+    el.insertAdjacentHTML("beforeend", html);
+  });
+
+  /* ========== Floating petals ========== */
+  var PETAL_COLORS = ["#F6DCE2", "#EBC0C9", "#E3A9B7", "#FBEBD0", "#FFFCF8"];
+  var petalCount = window.innerWidth < 600 ? 10 : 20;
+  for (var i = 0; i < petalCount; i++) {
+    var p = document.createElement("i");
+    p.className = "petal";
+    p.style.left = Math.random() * 100 + "%";
+    p.style.background = PETAL_COLORS[i % PETAL_COLORS.length];
+    p.style.animationDuration = 14 + Math.random() * 14 + "s";
+    p.style.animationDelay = -Math.random() * 28 + "s";
+    $("petals").appendChild(p);
+  }
+
+  /* ========== Fireworks ========== */
+  var canvas = $("fx");
+  var ctx = canvas.getContext ? canvas.getContext("2d") : null;
+  var sparks = [], frame = 0, ambientTimer = 0, burstTimers = [];
+  var FIRE_COLORS = ["#F4A9BC", "#F2C66D", "#FFF0CF", "#FFFCF8", "#D99BAA"];
+
+  function sizeCanvas() {
+    if (!ctx) return;
+    var ratio = Math.min(window.devicePixelRatio || 1, 1.5);
+    canvas.width = window.innerWidth * ratio;
+    canvas.height = window.innerHeight * ratio;
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  }
+
+  function explode(x, y, count, strength) {
+    if (!ctx || reduced || document.hidden || sparks.length > 420) return;
+    var color = FIRE_COLORS[Math.floor(Math.random() * FIRE_COLORS.length)];
+    for (var n = 0; n < count; n++) {
+      var angle = Math.random() * Math.PI * 2;
+      var speed = Math.sqrt(Math.random()) * strength;
+      sparks.push({
+        x: x, y: y,
+        vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
+        life: 1, fade: 0.008 + Math.random() * 0.01,
+        size: 1.2 + Math.random() * 1.8,
+        color: n % 4 === 0 ? "#F2C66D" : color
+      });
+    }
+    if (!frame) frame = requestAnimationFrame(draw);
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    sparks = sparks.filter(function (s) { return s.life > 0; });
+    sparks.forEach(function (s) {
+      s.x += s.vx; s.y += s.vy;
+      s.vx *= 0.975; s.vy = s.vy * 0.975 + 0.035;
+      s.life -= s.fade;
+      ctx.globalAlpha = Math.max(s.life, 0);
+      ctx.strokeStyle = s.color;
+      ctx.lineWidth = s.size;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(s.x, s.y);
+      ctx.lineTo(s.x - s.vx * 2.5, s.y - s.vy * 2.5);
+      ctx.stroke();
+    });
+    ctx.globalAlpha = 1;
+    frame = sparks.length ? requestAnimationFrame(draw) : 0;
+  }
+
+  function randomBurst(count, strength) {
+    explode(window.innerWidth * (0.12 + Math.random() * 0.76),
+            window.innerHeight * (0.12 + Math.random() * 0.36), count, strength);
+  }
+
+  function celebrate(big) {
+    var total = big ? 14 : 4;
+    burstTimers.forEach(clearTimeout);
+    burstTimers = [];
+    for (var n = 0; n < total; n++) {
+      burstTimers.push(setTimeout(function () { randomBurst(big ? 80 : 50, big ? 6 : 4.5); }, n * 520 + 200));
+    }
+    if (big) {
+      $("veil").classList.add("on");
+      $("toast").classList.add("on");
+      setTimeout(function () {
+        $("veil").classList.remove("on");
+        $("toast").classList.remove("on");
+      }, 8500);
+    }
+  }
+
+  function startAmbient() {
+    clearInterval(ambientTimer);
+    if (unlocked && !document.hidden) {
+      ambientTimer = setInterval(function () { randomBurst(28, 3); }, 6000);
+    }
+  }
+
+  /* ========== Countdown and unlocking ========== */
+  var unlocked = false, ticker = 0, partyWaiting = false;
+
+  function remembered() {
+    try { return localStorage.getItem(STORE_KEY) === "yes"; } catch (e) { return false; }
+  }
+
+  function unlock(live) {
+    unlocked = true;
+    clearInterval(ticker);
+    try { localStorage.setItem(STORE_KEY, "yes"); } catch (e) {}
+    $("countdown").hidden = true;
+    $("hny").hidden = false;
+    $("lock").style.display = "none";
+    $("status").textContent = "Your little surprise is finally ready!";
+    $("stage").classList.add("ready");
+    $("gift").disabled = false;
+    $("gift").setAttribute("aria-label", "Open your gift");
+    $("openBtn").disabled = false;
+    if (live && document.hidden) partyWaiting = true; else celebrate(live);
+    startAmbient();
+  }
+
+  var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+
+  function tick(live) {
+    var left = TARGET - Date.now();
+    if (left <= 0) { unlock(live); return; }
+    var total = Math.ceil(left / 1000);
+    $("d").textContent = pad(Math.floor(total / 86400));
+    $("h").textContent = pad(Math.floor(total / 3600) % 24);
+    $("m").textContent = pad(Math.floor(total / 60) % 60);
+    $("s").textContent = pad(total % 60);
+  }
+
+  /* ========== Gift and letter ========== */
+  var opened = false;
+
+  LETTER.forEach(function (text, n) {
+    var para = document.createElement("p");
+    para.textContent = text;
+    para.style.setProperty("--d", 0.7 + n * 0.75 + "s");
+    $("letter").appendChild(para);
+  });
+
+  function playLetter() {
+    var letter = $("letter");
+    letter.classList.remove("play");
+    void letter.offsetWidth;          // restart the CSS animation
+    letter.classList.add("play");
+  }
+
+  function petalBurst() {
+    if (reduced) return;
+    for (var n = 0; n < 24; n++) {
+      var el = document.createElement("i");
+      el.className = "burst";
+      el.style.background = PETAL_COLORS[n % PETAL_COLORS.length];
+      el.style.setProperty("--x", (Math.random() * 280 - 140) + "px");
+      el.style.setProperty("--y", (-40 - Math.random() * 170) + "px");
+      el.style.setProperty("--r", (Math.random() * 540 - 270) + "deg");
+      el.style.animationDelay = 0.3 + Math.random() * 0.6 + "s";
+      el.addEventListener("animationend", function () { this.remove(); });
+      $("stage").appendChild(el);
+    }
+  }
+
+  function openGift() {
+    if (!unlocked || opened) return;  // locked gifts never open
+    opened = true;
+    $("gift").disabled = true;
+    $("openBtn").hidden = true;
+    $("status").textContent = "A small bouquet, just for you 🌷";
+    $("stage").classList.add("opened");
+    petalBurst();
+    setTimeout(function () { $("bouquet").classList.remove("bud"); }, 500);
+    setTimeout(function () {
+      $("letterWrap").hidden = false;
+      playLetter();
+      $("letterWrap").scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+    }, 2800);
+  }
+
+  $("gift").addEventListener("click", openGift);
+  $("openBtn").addEventListener("click", openGift);
+  $("replay").addEventListener("click", function () {
+    playLetter();
+    $("letter").scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+  });
+
+  /* ========== Bloom on scroll ========== */
+  var blooming = document.querySelectorAll(".card, .final");
+  if ("IntersectionObserver" in window) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.remove("bud");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+    Array.prototype.forEach.call(blooming, function (el) { observer.observe(el); });
+  } else {
+    Array.prototype.forEach.call(blooming, function (el) { el.classList.remove("bud"); });
+  }
+
+  /* ========== Music: an original slow piano-like piece ========== */
+  var AudioCtx = window.AudioContext || window.webkitAudioContext;
+  var audio = null, master = null, musicTimer = 0, playing = false, step = 0, nextTime = 0;
+
+  // MIDI note numbers. 0 means a rest. Eight melody steps per chord.
+  var CHORDS = [[48,55,59,64], [45,52,55,60], [41,48,52,57], [43,50,55,59]];
+  var MELODY = [
+    76,0,79,0,83,0,79,0,   76,0,0,72,0,74,76,0,   77,0,76,0,72,0,69,0,   71,0,74,0,79,0,0,0,
+    79,0,0,83,0,84,0,83,   81,0,79,0,76,0,0,0,    81,0,0,77,0,76,0,72,   74,0,0,0,0,0,0,0
+  ];
+
+  function note(midi, when, volume, length) {
+    var freq = 440 * Math.pow(2, (midi - 69) / 12);
+    var gain = audio.createGain();
+    gain.gain.setValueAtTime(0.0001, when);
+    gain.gain.exponentialRampToValueAtTime(volume, when + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.0001, when + length);
+    gain.connect(master);
+    [[1, "triangle", 1], [2, "sine", 0.25], [3, "sine", 0.08]].forEach(function (part) {
+      var osc = audio.createOscillator(), level = audio.createGain();
+      osc.type = part[1];
+      osc.frequency.value = freq * part[0];
+      level.gain.value = part[2];
+      osc.connect(level);
+      level.connect(gain);
+      osc.start(when);
+      osc.stop(when + length + 0.05);
+    });
+  }
+
+  function schedule() {
+    var beat = 0.42;
+    // Skip forward if the timer was delayed, so notes do not pile up
+    if (nextTime < audio.currentTime) nextTime = audio.currentTime + 0.05;
+    while (nextTime < audio.currentTime + 1.5) {
+      var pos = step % 8;
+      var chord = CHORDS[Math.floor(step / 8) % CHORDS.length];
+      if (pos % 2 === 0) note(chord[pos / 2], nextTime, 0.09, 2.8);
+      var m = MELODY[step % MELODY.length];
+      if (m) note(m, nextTime, 0.13, 2.2);
+      step++;
+      nextTime += beat;
+    }
+  }
+
+  function setupAudio() {
+    audio = new AudioCtx();
+    master = audio.createGain();
+    master.gain.value = 0.35;
+    var soft = audio.createBiquadFilter();
+    soft.type = "lowpass";
+    soft.frequency.value = 2600;
+    var delay = audio.createDelay(), echo = audio.createGain();
+    delay.delayTime.value = 0.32;
+    echo.gain.value = 0.22;
+    master.connect(soft);
+    soft.connect(audio.destination);
+    soft.connect(delay);
+    delay.connect(echo);
+    echo.connect(audio.destination);
+  }
+
+  function showMusicState() {
+    var b = $("music");
+    b.textContent = playing ? "❚❚" : "♪";
+    b.setAttribute("aria-pressed", String(playing));
+    b.setAttribute("aria-label", playing ? "Pause music" : "Play music");
+  }
+
+  function startMusic() {
+    var ready = audio.resume();
+    if (ready && ready.catch) ready.catch(function () {});
+    clearInterval(musicTimer);
+    schedule();
+    musicTimer = setInterval(schedule, 300);
+  }
+
+  function stopMusic() {
+    clearInterval(musicTimer);
+    if (audio) audio.suspend();
+  }
+
+  $("music").addEventListener("click", function () {
+    if (!AudioCtx) {
+      this.disabled = true;
+      this.title = "Music is not supported in this browser";
+      return;
+    }
+    try {
+      if (!audio) setupAudio();
+      playing = !playing;
+      if (playing) startMusic(); else stopMusic();
+      showMusicState();
+    } catch (e) {
+      playing = false;
+      this.disabled = true;
+      this.title = "Music is not available on this device";
+    }
+  });
+
+  /* ========== Tab visibility and start-up ========== */
+  document.addEventListener("visibilitychange", function () {
+    document.documentElement.classList.toggle("asleep", document.hidden);
+    if (document.hidden) {
+      clearInterval(ambientTimer);
+      burstTimers.forEach(clearTimeout);
+      sparks = [];
+      if (playing) stopMusic();
+    } else {
+      if (!unlocked) tick(true);
+      if (partyWaiting) { partyWaiting = false; celebrate(true); }
+      startAmbient();
+      if (playing) startMusic();
+    }
+  });
+  window.addEventListener("resize", sizeCanvas);
+
+  sizeCanvas();
+  if (remembered()) {
+    unlock(false);
+  } else {
+    tick(false);
+    if (!unlocked) ticker = setInterval(function () { tick(true); }, 250);
+  }
+})();
+</script>
+</body>
+</html>
